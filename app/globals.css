@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-petrol: #0f2129;
+  --color-pit: #081419;
+  --color-seam: #2a4652;
+  --color-mist: #a3b8ba;
+  --color-paper: #e6eee8;
+  /* Clip label colours from the editing timeline. Each one means a video type. */
+  --color-mango: #f5b13d;
+  --color-rose: #f2778f;
+  --color-lavender: #a996f2;
+  --color-caribbean: #3ec6a6;
+
+  --font-poster: "Rakkas", serif;
+  --font-body: "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+[data-cat="ads"] { --cat: var(--color-mango); }
+[data-cat="reels"] { --cat: var(--color-rose); }
+[data-cat="youtube"] { --cat: var(--color-lavender); }
+[data-cat="films"] { --cat: var(--color-caribbean); }
+
+@layer base {
+  html {
+    background: var(--color-petrol);
+    color: var(--color-paper);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+  body { font-size: 1.0625rem; line-height: 1.75; }
+  h1, h2, h3 { font-family: var(--font-poster); font-weight: 400; line-height: 1.15; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-mango); outline-offset: 3px; }
+  ::selection { background: var(--color-mango); color: var(--color-pit); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+
+@utility text-link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+  text-decoration-color: var(--cat, currentColor);
+  &:hover { text-decoration-thickness: 4px; }
+}
