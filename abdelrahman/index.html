@@ -9,12 +9,16 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="عبدالرحمن، مونتير فيديو وموشن جرافيك">
 <meta property="og:description" content="أفكار ومونتاج ومحتوى من أول الفكرة لحد النشر.">
-<meta name="theme-color" content="#ff4a3d">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" href="assets/icon.png">
-<link rel="preload" href="assets/fonts/lalezar-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<svg hidden>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M17 17 7 7M7 15V7h8"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
+</svg>
 <a class="skip" href="#work">روح للشغل</a>
 
 <header>
@@ -22,106 +26,140 @@
   <nav aria-label="أقسام الصفحة">
     <a href="#work">الشغل</a>
     <a href="#services">الخدمات</a>
+    <a href="#reviews">الآراء</a>
     <a href="#about">عني</a>
-    <a href="#contact">تواصل</a>
   </nav>
+  <a class="btn" href="https://wa.me/201098418132" target="_blank" rel="noopener">ابدأ مشروعك <i><svg aria-hidden="true"><use href="#arrow"/></svg></i></a>
 </header>
 
 <main>
-  <section class="hero" id="top">
-    <h1>بنحول أفكارك لفيديوهات تخطف العين!</h1>
-
+  <section class="hero wrap" id="top">
     <div class="intro">
-      <p>أنا عبدالرحمن، مونتير فيديو وموشن جرافيك. بساعد البراندات وصناع المحتوى من أول الفكرة لحد النشر.</p>
-      <a class="btn" href="https://wa.me/201098418132" target="_blank" rel="noopener">ابدأ مشروعك على واتساب</a>
-    </div>
-
-    <div class="monitor">
-      <div class="screen" id="screen">
-        <img class="spill" id="spill" alt="">
-        <img class="frame" id="frame" src="assets/covers/nVSbhB9mR6c.webp" alt="">
-        <button type="button" id="watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span>شغّل الفيديو</span></button>
-      </div>
-      <div class="caption">
-        <div><p id="nowTitle">Dubai with Cinematic Editing</p><p id="nowNote">مونتاج إعلاني احترافي</p></div>
-        <a id="nowLink" href="https://youtu.be/nVSbhB9mR6c" target="_blank" rel="noopener">افتحه على يوتيوب</a>
+      <p class="role">مونتير فيديو وموشن جرافيك</p>
+      <h1>عبدالرحمن</h1>
+      <p class="lead">بنحول أفكارك لفيديوهات تخطف العين! بساعد البراندات وصناع المحتوى من أول الفكرة لحد النشر.</p>
+      <div class="actions">
+        <a class="btn" href="#work">شوف شغلي <i><svg aria-hidden="true"><use href="#arrow"/></svg></i></a>
+        <a class="btn line" href="https://wa.me/201098418132" target="_blank" rel="noopener">كلمني على واتساب</a>
       </div>
     </div>
+    <img class="face" src="assets/abdelrahman.webp" width="600" height="800" alt="عبدالرحمن مبتسم، لابس بلوفر وكرافتة">
+    <dl class="facts">
+      <div><dd>+3</dd><dt>سنين خبرة في المونتاج والتصوير</dt></div>
+      <div><dd id="count">30</dd><dt>فيديو تقدر تتفرج عليهم هنا</dt></div>
+    </dl>
+  </section>
 
-    <div class="timeline" role="group" aria-label="تايم لاين الأعمال" dir="ltr">
-      <div class="bar">
-        <button type="button" id="toggle" aria-label="وقّف التايم لاين"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="play" d="M7 4v16l13-8z"/></svg></button>
-        <output id="time">00:00:00</output>
-        <p dir="rtl">اسحب واتنقل بين الشغل</p>
+  <button type="button" class="band" data-video="nVSbhB9mR6c">
+    <img src="assets/band-dubai.webp" width="1280" height="720" alt="">
+    <span><b>إعلان دبي</b>مونتاج إعلاني سينمائي<i><svg aria-hidden="true"><use href="#play"/></svg></i></span>
+  </button>
+
+  <section class="wrap">
+    <div class="block edit">
+      <h2>اتنقل بين شغلي زي ما بشتغل عليه</h2>
+      <div class="monitor">
+        <div class="screen" id="screen">
+          <img class="spill" id="spill" alt="">
+          <img class="frame" id="frame" src="assets/covers/nVSbhB9mR6c.webp" alt="">
+          <button type="button" id="watch" aria-label="شغّل الفيديو"><i><svg aria-hidden="true"><use href="#play"/></svg></i></button>
+        </div>
+        <div class="caption">
+          <div><p id="nowTitle">Dubai with Cinematic Editing</p><p id="nowNote">مونتاج إعلاني احترافي</p></div>
+          <a id="nowLink" href="https://youtu.be/nVSbhB9mR6c" target="_blank" rel="noopener">افتحه على يوتيوب</a>
+        </div>
       </div>
-      <div class="body">
-        <div class="names" id="names" aria-hidden="true"></div>
-        <div class="scroller" id="scroller">
-          <div class="seq" id="seq">
-            <div class="ruler" id="ruler" aria-hidden="true"></div>
-            <div class="tracks" id="tracks"></div>
-            <div class="head" id="head" role="slider" tabindex="0" aria-label="مؤشر التايم لاين" aria-valuemin="0"></div>
+      <div class="timeline" role="group" aria-label="تايم لاين الأعمال" dir="ltr">
+        <div class="bar">
+          <button type="button" id="toggle" aria-label="وقّف التايم لاين"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="play" d="M8 5.5v13l11-6.5z"/></svg></button>
+          <output id="time">00:00:00</output>
+          <p dir="rtl">اسحب واتنقل بين الشغل</p>
+        </div>
+        <div class="body">
+          <div class="names" id="names" aria-hidden="true"></div>
+          <div class="scroller" id="scroller">
+            <div class="seq" id="seq">
+              <div class="ruler" id="ruler" aria-hidden="true"></div>
+              <div class="tracks" id="tracks"></div>
+              <div class="head" id="head" role="slider" tabindex="0" aria-label="مؤشر التايم لاين" aria-valuemin="0"></div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="work" id="work">
+  <section class="wrap" id="work">
     <h2>ريلز وشورتس</h2>
     <div class="filters" id="filters" role="group" aria-label="فلتر الريلز"></div>
     <ul class="reels" id="reels"></ul>
-    <button type="button" class="btn" id="more"></button>
+    <button type="button" class="btn line" id="more"></button>
+  </section>
 
-    <h2 class="second">إعلانات ويوتيوب وبودكاست</h2>
+  <button type="button" class="band" data-video="YKeYPGjFaw0">
+    <img src="assets/band-speed.webp" width="1080" height="780" alt="" loading="lazy">
+    <span><b>أدرينالين السرعة</b>Speed Ramp وانتقالات ناعمة<i><svg aria-hidden="true"><use href="#play"/></svg></i></span>
+  </button>
+
+  <section class="wrap">
+    <h2>إعلانات ويوتيوب وبودكاست</h2>
     <ul class="wides" id="wides"></ul>
   </section>
 
-  <section class="services" id="services">
-    <h2>من أول الفكرة لحد النشر</h2>
-    <dl>
-      <div><dt>مونتاج فيديو</dt><dd>قص وترتيب بإيقاع سريع وسرد بصري يحافظ على انتباه المشاهد من الثانية الأولى.</dd></div>
-      <div><dt>موشن جرافيك</dt><dd>نصوص حركية وموشن يشرح الفكرة ويضيف قيمة للمحتوى.</dd></div>
-      <div><dt>تصحيح الألوان</dt><dd>تلوين سينمائي يدي الفيديوهات هوية بصرية متناسقة.</dd></div>
-      <div><dt>تصميم الصوت</dt><dd>تنقية الصوت وموازنة الموسيقى ومؤثرات ترفع من تأثير كل لقطة.</dd></div>
-      <div><dt>محتوى السوشيال ميديا</dt><dd>مونتاج وتصدير للريلز والشورتس وتيك توك، جاهز للنشر.</dd></div>
-      <div><dt>التصوير الفوتوغرافي</dt><dd>تصوير وتوثيق بصري للمنتجات والفعاليات.</dd></div>
-    </dl>
-
-    <h3>طريقة الشغل</h3>
-    <ol>
-      <li><b>نتكلم</b>تحكيلي عن فكرتك وهدفك وجمهورك.</li>
-      <li><b>نطلع الفكرة</b>أقترح عليك أفكار ونختار الاتجاه سوا.</li>
-      <li><b>ننفذ</b>تصوير ومونتاج، وتراجع معايا قبل التسليم.</li>
-      <li><b>ننشر ونتابع</b>نجهزه لكل منصة ونشوف الناس اتفاعلت إزاي.</li>
-    </ol>
-  </section>
-
-  <section class="reviews" id="reviews" hidden>
-    <h2>آراء العملاء</h2>
-    <ul id="reviewList"></ul>
-  </section>
-
-  <section class="about" id="about">
-    <img src="assets/abdelrahman.webp" width="600" height="800" alt="عبدالرحمن مبتسم، لابس بلوفر بني وكرافتة" loading="lazy">
-    <div>
-      <h2>شغلي بيبدأ من فكرتك</h2>
-      <p>أنا عبدالرحمن من مصر. شغلي مش بيبدأ عند المونتاج: بسمعك، وبفهم هدفك وجمهورك، وبقترح عليك طرق توصل بيها أحسن.</p>
-      <p>3 سنين بين المونتاج والتصوير وصناعة المحتوى علموني إن الصورة الحلوة لوحدها مش كفاية، لازم وراها فكرة واضحة. عشان كده بعتبر نفسي شريك نجاح: نجاحك جزء من نجاحي.</p>
-      <p class="tools">بشتغل بـ <bdi>Premiere Pro</bdi> و<bdi>After Effects</bdi> و<bdi>CapCut</bdi>.</p>
+  <section class="soft" id="services">
+    <div class="wrap">
+      <h2>من أول الفكرة لحد النشر</h2>
+      <ul class="cards">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.5 8 11.500 11M8.500 16 20 5"/></svg><h3>مونتاج فيديو</h3><p>قص وترتيب بإيقاع سريع وسرد بصري يحافظ على انتباه المشاهد من الثانية الأولى.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19C8 19 8 5 20 5"/><rect x="2" y="17" width="4" height="4"/><rect x="18" y="3" width="4" height="4"/></svg><h3>موشن جرافيك</h3><p>نصوص حركية وموشن يشرح الفكرة ويضيف قيمة للمحتوى.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s7 7 7 11.500a7 7 0 0 1-14 0C5 10 12 3 12 3z"/></svg><h3>تصحيح الألوان</h3><p>تلوين سينمائي يدي الفيديوهات هوية بصرية متناسقة.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M7.500 6v12M12 3v18M16.500 7v10M21 10v4"/></svg><h3>تصميم الصوت</h3><p>تنقية الصوت وموازنة الموسيقى ومؤثرات ترفع من تأثير كل لقطة.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><h3>محتوى السوشيال ميديا</h3><p>مونتاج وتصدير للريلز والشورتس وتيك توك، جاهز للنشر.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg><h3>التصوير الفوتوغرافي</h3><p>تصوير وتوثيق بصري للمنتجات والفعاليات.</p></li>
+      </ul>
     </div>
+  </section>
+
+  <section class="wrap">
+    <div class="block">
+      <h2>أربع خطوات، وإنت عارف إحنا فين في كل واحدة</h2>
+      <ol class="steps">
+        <li><i>1</i><h3>نتكلم</h3><p>تحكيلي عن فكرتك وهدفك وجمهورك.</p></li>
+        <li><i>2</i><h3>نطلع الفكرة</h3><p>أقترح عليك أفكار ونختار الاتجاه سوا.</p></li>
+        <li><i>3</i><h3>ننفذ</h3><p>تصوير ومونتاج، وتراجع معايا قبل التسليم.</p></li>
+        <li><i>4</i><h3>ننشر ونتابع</h3><p>نجهزه لكل منصة ونشوف الناس اتفاعلت إزاي.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap" id="reviews" hidden>
+    <h2>ناس اشتغلنا سوا، وده اللي قالوه</h2>
+    <ul class="reviews" id="reviewList"></ul>
+  </section>
+
+  <section class="wrap about" id="about">
+    <h2>الصورة الحلوة لوحدها مش كفاية، لازم وراها فكرة واضحة.</h2>
+    <p>أنا عبدالرحمن من مصر. شغلي مش بيبدأ عند المونتاج، بيبدأ من فكرتك: بسمعك، وبفهم هدفك وجمهورك، وبقترح عليك طرق توصل بيها أحسن. عشان كده بعتبر نفسي شريك نجاح: نجاحك جزء من نجاحي.</p>
+    <p>بشتغل بـ <bdi>Premiere Pro</bdi> و<bdi>After Effects</bdi> و<bdi>CapCut</bdi>.</p>
   </section>
 </main>
 
-<footer id="contact">
-  <h2>عندك فكرة؟ يلا نكبرها.</h2>
-  <p>احكيلي اللي في دماغك، ونرتبه ونطلعه بالشكل اللي يستاهله.</p>
-  <a class="btn big" href="https://wa.me/201098418132" target="_blank" rel="noopener">كلمني على واتساب</a>
-  <ul>
-    <li><a href="mailto:mosbahabdo6@gmail.com" dir="ltr">mosbahabdo6@gmail.com</a></li>
-    <li><a href="tel:+201098418132" dir="ltr">+20 109 841 8132</a></li>
-  </ul>
+<footer class="wrap" id="contact">
+  <div class="block">
+    <h2>عندك فكرة؟ يلا نكبرها.</h2>
+    <p>احكيلي اللي في دماغك، ونرتبه ونطلعه بالشكل اللي يستاهله.</p>
+    <a class="btn white" href="https://wa.me/201098418132" target="_blank" rel="noopener">كلمني على واتساب <i><svg aria-hidden="true"><use href="#arrow"/></svg></i></a>
+    <ul>
+      <li><a href="mailto:mosbahabdo6@gmail.com" dir="ltr">mosbahabdo6@gmail.com</a></li>
+      <li><a href="tel:+201098418132" dir="ltr">+20 109 841 8132</a></li>
+    </ul>
+  </div>
 </footer>
+
+<aside class="dock off" id="dock" aria-label="تواصل سريع">
+  <p>عندك فكرة؟ يلا نكبرها.</p>
+  <a class="btn white" href="https://wa.me/201098418132" target="_blank" rel="noopener">واتساب</a>
+</aside>
 
 <dialog id="player" aria-labelledby="playerTitle">
   <div class="player-bar"><p id="playerTitle"></p><button type="button" id="closePlayer">اقفل</button></div>

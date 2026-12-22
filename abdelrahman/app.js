@@ -4,7 +4,7 @@ const $ = (id) => document.getElementById(id);
 const byId = Object.fromEntries(CONTENT.videos.map((v) => [v.id, v]));
 const cover = (id) => `assets/covers/${id}.webp`;
 const watchUrl = (id) => `https://youtu.be/${id}`;
-const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
+const PLAY = '<i><svg aria-hidden="true"><use href="#play"/></svg></i>';
 
 function el(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
@@ -196,10 +196,19 @@ function bindTimeline() {
     frame.focus();
   };
 
-  // Stop playing once the timeline is off screen.
-  new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting && playing) setPlaying(false);
-  }).observe(timeline);
+  // Play while on screen, until the visitor takes over.
+  let auto = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const editor = timeline.parentElement;
+  for (const type of ["pointerdown", "keydown"]) {
+    editor.addEventListener(type, () => (auto = false), { capture: true });
+  }
+  new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting && playing) setPlaying(false);
+      else if (entry.isIntersecting && auto && !playing) setPlaying(true);
+    },
+    { threshold: 0.4 },
+  ).observe(timeline);
 }
 
 /* ---------- Work grids ---------- */
@@ -277,13 +286,39 @@ function buildReviews() {
   $("reviews").hidden = false;
   $("reviewList").append(
     ...CONTENT.reviews.map((r) =>
-      el("li", {}, el("blockquote", { textContent: r.comment }), el("cite", { textContent: `${r.name}، ${r.type}` })),
+      el(
+        "li",
+        {},
+        el("p", { className: "stars", role: "img", ariaLabel: `${r.stars} من 5 نجوم`, textContent: "★".repeat(r.stars) + "☆".repeat(5 - r.stars) }),
+        el("blockquote", { textContent: r.comment }),
+        el(
+          "div",
+          { className: "who" },
+          el("i", { ariaHidden: "true", textContent: r.name.replace("م. ", "")[0] }),
+          el("cite", {}, el("b", { textContent: r.name }), r.type),
+        ),
+      ),
     ),
   );
 }
+
+/* ---------- Page ---------- */
+
+for (const band of document.querySelectorAll("[data-video]")) {
+  band.onclick = () => openPlayer(byId[band.dataset.video]);
+}
+$("count").textContent = CONTENT.videos.length;
+
+// The floating bar stays out of the hero, the timeline and the contact section.
+const hidesDock = new Map([[$("top"), true], [timeline, false], [$("contact"), false]]);
+const dockWatcher = new IntersectionObserver((entries) => {
+  for (const e of entries) hidesDock.set(e.target, e.isIntersecting);
+  $("dock").classList.toggle("off", [...hidesDock.values()].some(Boolean));
+});
+hidesDock.forEach((_, section) => dockWatcher.observe(section));
 
 buildTimeline();
 bindTimeline();
 buildWork();
 buildReviews();
-setPlaying(!matchMedia("(prefers-reduced-motion: reduce)").matches);
+setPlaying(false);
