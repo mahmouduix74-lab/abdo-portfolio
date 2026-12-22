@@ -4,6 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "copy:abdelrahman": "node -e \"fs.cpSync('abdelrahman','public/abdelrahman',{recursive:true})\"",
+    "predev": "npm run copy:abdelrahman",
+    "prebuild": "npm run copy:abdelrahman",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
