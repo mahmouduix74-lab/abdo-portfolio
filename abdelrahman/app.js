@@ -307,6 +307,13 @@ function buildReviews() {
 for (const band of document.querySelectorAll("[data-video]")) {
   band.onclick = () => openPlayer(byId[band.dataset.video]);
 }
+// The wall of covers behind the hero. Each column holds its covers twice, so the loop has no seam.
+for (let col = 0; col < 7; col++) {
+  const covers = [0, 1, 2, 3].map((row) => reels[(col * 4 + row) % reels.length].id);
+  $("wall").append(
+    el("div", {}, ...[...covers, ...covers].map((id) => el("img", { src: cover(id), alt: "", decoding: "async" }))),
+  );
+}
 $("count").textContent = CONTENT.videos.length;
 
 // The floating bar stays out of the hero, the timeline and the contact section.
