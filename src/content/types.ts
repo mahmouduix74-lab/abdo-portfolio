@@ -63,5 +63,10 @@ export type Content = {
     toolsTitle: string;
     tools: string[];
   };
+  /** The first quote is shown large. The section is hidden while items is empty. */
+  testimonials: {
+    title: string;
+    items: { quote: string; name: string; role: string }[];
+  };
   contact: { title: string; text: string };
 };

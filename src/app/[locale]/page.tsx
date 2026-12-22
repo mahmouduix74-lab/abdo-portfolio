@@ -24,7 +24,8 @@ export default async function Home({
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const { hero, controls, work, projects, about, services } = getContent(locale);
+  const { hero, controls, work, projects, about, services, testimonials } =
+    getContent(locale);
 
   return (
     <>
@@ -130,6 +131,33 @@ export default async function Home({
             ))}
           </ul>
         </section>
+
+        {testimonials.items.length > 0 && (
+          <section id="testimonials" className="gutter bg-brand py-20 sm:py-28">
+            <h2 className={sectionTitle}>{testimonials.title}</h2>
+            <ul className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2">
+              {testimonials.items.map((item, i) => (
+                <li key={i} className="first:md:col-span-2">
+                  <figure>
+                    <blockquote
+                      className={
+                        i === 0
+                          ? "max-w-[34ch] text-[clamp(1.625rem,3.6vw,3.25rem)] leading-snug font-bold rtl:leading-relaxed"
+                          : "max-w-[42ch] text-xl"
+                      }
+                    >
+                      <p>{item.quote}</p>
+                    </blockquote>
+                    <figcaption className="mt-4 text-lg">
+                      <span className="block font-bold">{item.name}</span>
+                      {item.role}
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </main>
       <Contact locale={locale} />
     </>

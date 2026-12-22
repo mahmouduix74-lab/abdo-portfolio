@@ -7,7 +7,7 @@ export const en: Content = {
     description: "Portfolio of Mahmoud Ali, product and UI/UX designer.",
   },
   draftNotice:
-    "Draft site. Projects, experience and contact details are placeholders.",
+    "Draft site. Projects, experience, client quotes and contact details are placeholders.",
   nav: {
     home: "Mahmoud Ali",
     work: "Work",
@@ -156,6 +156,28 @@ export const en: Content = {
     ],
     toolsTitle: "Tools",
     tools: ["Figma", "FigJam", "Tool name", "Tool name"],
+  },
+  // Only publish real quotes, with the person's permission.
+  testimonials: {
+    title: "What clients say",
+    items: [
+      {
+        quote:
+          "Sample quote. Put the strongest one here: what changed for the client after the project, in their own words.",
+        name: "Client name",
+        role: "Job title, company",
+      },
+      {
+        quote: "Sample quote. What working with Mahmoud was like day to day.",
+        name: "Client name",
+        role: "Job title, company",
+      },
+      {
+        quote: "Sample quote. A developer or product manager works well here.",
+        name: "Colleague name",
+        role: "Job title, company",
+      },
+    ],
   },
   contact: {
     title: "Got something to design?",
