@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+/*
+ * The hero controls rewrite these variables on <html>, so anything that should
+ * react to them must read --weight, --corner or the palette, not a fixed value.
+ */
+:root {
+  --weight: 900;
+  --corner: 28; /* unitless, 0–56 */
+  --r: calc(var(--corner) * 1px);
+
+  --base: #ff9ec7;
+  --ink: #0a3b2e;
+  --pop: #ffc21a;
+  --alt: #9edbff;
+}
+
+:root[data-palette="1"] {
+  --base: #7cc4ff;
+  --ink: #1b1464;
+  --pop: #ff9a56;
+  --alt: #ffe14d;
+}
+
+:root[data-palette="2"] {
+  --base: #ffd02e;
+  --ink: #4a0d3f;
+  --pop: #ff8f73;
+  --alt: #a6e8c5;
+}
+
+@theme inline {
+  --color-brand: var(--base);
+  --color-ink: var(--ink);
+  --color-pop: var(--pop);
+  --color-alt: var(--alt);
+  --font-sans: "Alexandria Variable", system-ui, sans-serif;
+  --radius-token: var(--r);
+  --radius-token-sm: calc(var(--r) * 0.4);
+}
+
+@layer base {
+  html {
+    background: #fff;
+    color: var(--ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  :lang(ar) body {
+    line-height: 1.8;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: var(--ink);
+    color: var(--base);
+  }
+}
+
+@utility display {
+  font-weight: var(--weight);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+
+  /* Arabic letters join, so tracking must stay at zero. */
+  &:lang(ar) {
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+}
+
+@utility gutter {
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+
+@utility hero-name {
+  font-size: 17.7vw;
+  line-height: 0.95;
+
+  &:lang(ar) {
+    font-size: 24vw;
+    line-height: 1.2;
+    padding-bottom: 0.42em; /* room for the dots under the last letter */
+
+    @media (width >= 64rem) {
+      font-size: 14.6vw; /* both words on one line */
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+  }
+}
+
+@layer components {
+  .slider {
+    --thumb: 2.75rem;
+    appearance: none;
+    width: 100%;
+    height: var(--thumb);
+    background: transparent;
+    cursor: grab;
+  }
+  .slider:active {
+    cursor: grabbing;
+  }
+  .slider::-webkit-slider-runnable-track {
+    height: 1rem;
+    border-radius: var(--r);
+    background: var(--base);
+  }
+  .slider::-moz-range-track {
+    height: 1rem;
+    border-radius: var(--r);
+    background: var(--base);
+  }
+  .slider::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--thumb);
+    height: var(--thumb);
+    margin-top: calc((1rem - var(--thumb)) / 2);
+    border: 0;
+    border-radius: calc(var(--r) * 0.5);
+    background: var(--pop);
+  }
+  .slider::-moz-range-thumb {
+    width: var(--thumb);
+    height: var(--thumb);
+    border: 0;
+    border-radius: calc(var(--r) * 0.5);
+    background: var(--pop);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
