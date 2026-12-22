@@ -281,25 +281,51 @@ $("closePlayer").onclick = () => player.close();
 
 /* ---------- Reviews ---------- */
 
+// One quote at a time, filling word by word like captions on a reel.
+// The quotes share one grid cell, so the block keeps its height when they change.
 function buildReviews() {
-  if (!CONTENT.reviews.length) return;
-  $("reviews").hidden = false;
-  $("reviewList").append(
-    ...CONTENT.reviews.map((r) =>
+  const { reviews } = CONTENT;
+  if (!reviews.length) return;
+  const quotes = reviews.map((r) =>
+    el(
+      "figure",
+      {},
       el(
-        "li",
+        "figcaption",
         {},
-        el("p", { className: "stars", role: "img", ariaLabel: `${r.stars} من 5 نجوم`, textContent: "★".repeat(r.stars) + "☆".repeat(5 - r.stars) }),
-        el("blockquote", { textContent: r.comment }),
-        el(
-          "div",
-          { className: "who" },
-          el("i", { ariaHidden: "true", textContent: r.name.replace("م. ", "")[0] }),
-          el("cite", {}, el("b", { textContent: r.name }), r.type),
-        ),
+        el("span", { className: "stars", role: "img", ariaLabel: `${r.stars} من 5 نجوم`, textContent: "★".repeat(r.stars) + "☆".repeat(5 - r.stars) }),
+        r.type,
+      ),
+      el(
+        "blockquote",
+        {},
+        ...r.comment.split(" ").flatMap((word, i) => {
+          const span = el("span", { textContent: word });
+          span.style.setProperty("--i", i);
+          return [span, " "];
+        }),
       ),
     ),
   );
+  const names = reviews.map((r) => el("button", { type: "button", textContent: r.name }));
+  const show = (n) => {
+    quotes.forEach((q, i) => q.classList.toggle("on", i === n));
+    names.forEach((b, i) => b.setAttribute("aria-pressed", i === n));
+  };
+  names.forEach((b, i) => (b.onclick = () => show(i)));
+  $("clients").append(...names);
+  $("quotes").append(...quotes);
+  $("reviews").hidden = false;
+  show(0);
+  // The captions wait until the block is on screen.
+  new IntersectionObserver(
+    ([entry], watcher) => {
+      if (!entry.isIntersecting) return;
+      $("quotes").classList.add("rolling");
+      watcher.disconnect();
+    },
+    { threshold: 0.4 },
+  ).observe($("quotes"));
 }
 
 /* ---------- Page ---------- */
